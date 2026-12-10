@@ -1,4 +1,4 @@
--- VLISCO VIBE — check-in table
+-- Vlisco 180th Anniversary — check-in table
 -- Run this once in the Supabase SQL editor (Project → SQL Editor → New query).
 --
 -- If you already created the table with `email text not null`, run this
@@ -28,7 +28,7 @@ alter table public.checkins enable row level security;
 create policy "Public can check in"
   on public.checkins
   for insert
-  to anon
+  to anon, authenticated
   with check (true);
 
 -- Only signed-in admins (Supabase Auth users) can view or manage the guest list.
@@ -43,3 +43,6 @@ create policy "Admins can delete checkins"
   for delete
   to authenticated
   using (true);
+
+-- Push changes to the admin dashboard live.
+alter publication supabase_realtime add table public.checkins;
